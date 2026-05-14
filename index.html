@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GestShop — Système de Gestion</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-bg">
+      <div class="login-orb orb1"></div>
+      <div class="login-orb orb2"></div>
+      <div class="login-grid"></div>
+    </div>
+    <div class="login-card">
+      <div class="brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">GestShop</span>
+      </div>
+      <h1 class="login-title">Se connecter</h1>
+      <p class="login-sub">Accédez à votre espace de gestion</p>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="client@mail.com" />
+      </div>
+      <div class="field-group">
+        <label>Nom</label>
+        <input type="text" id="login-nom" placeholder="Alice Dupont" />
+      </div>
+      <div class="field-group">
+        <label>Adresse</label>
+        <input type="text" id="login-adresse" placeholder="12 rue de la Paix, Paris" />
+      </div>
+      <button class="btn-primary" id="btn-login">Connexion →</button>
+      <p class="login-hint">Démo : remplissez n'importe quelles infos</p>
+    </div>
+  </div>
+
+  <!-- MAIN APP -->
+  <div id="app-screen" class="screen">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">GestShop</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="catalogue">
+          <span class="nav-icon">▦</span> Catalogue
+        </a>
+        <a href="#" class="nav-item" data-view="panier">
+          <span class="nav-icon">◻</span> Mon Panier
+          <span class="badge" id="panier-count">0</span>
+        </a>
+        <a href="#" class="nav-item" data-view="commande">
+          <span class="nav-icon">◈</span> Commande
+        </a>
+        <a href="#" class="nav-item" data-view="historique">
+          <span class="nav-icon">≡</span> Historique
+        </a>
+      </nav>
+      <div class="sidebar-user" id="sidebar-user">
+        <div class="user-avatar" id="user-avatar">A</div>
+        <div class="user-info">
+          <div class="user-name" id="user-name">Alice</div>
+          <div class="user-email" id="user-email">alice@mail.com</div>
+        </div>
+        <button class="btn-logout" id="btn-logout" title="Déconnexion">⏻</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+      <!-- CATALOGUE VIEW -->
+      <div class="view active" id="view-catalogue">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Catalogue Produits</h2>
+            <p class="view-sub">Consultez et ajoutez au panier</p>
+          </div>
+          <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Rechercher un produit..." />
+            <span class="search-icon">⌕</span>
+          </div>
+        </div>
+        <div class="products-grid" id="products-grid"></div>
+      </div>
+
+      <!-- PANIER VIEW -->
+      <div class="view" id="view-panier">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Mon Panier</h2>
+            <p class="view-sub">Gérez vos articles sélectionnés</p>
+          </div>
+        </div>
+        <div class="panier-content">
+          <div class="panier-list" id="panier-list">
+            <div class="empty-state">
+              <span class="empty-icon">◻</span>
+              <p>Votre panier est vide</p>
+            </div>
+          </div>
+          <div class="panier-summary" id="panier-summary" style="display:none">
+            <div class="summary-card">
+              <h3>Résumé</h3>
+              <div class="summary-line">
+                <span>Sous-total</span>
+                <span id="sous-total">0.00 €</span>
+              </div>
+              <div class="summary-line">
+                <span>Livraison</span>
+                <span class="free-tag">Gratuit</span>
+              </div>
+              <div class="summary-line total-line">
+                <span>Total</span>
+                <span id="prix-total-display">0.00 €</span>
+              </div>
+              <button class="btn-primary full-width" id="btn-commander">Passer la commande →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMMANDE VIEW -->
+      <div class="view" id="view-commande">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Confirmer la Commande</h2>
+            <p class="view-sub">Vérifiez les détails avant de valider</p>
+          </div>
+        </div>
+        <div class="commande-content">
+          <div class="commande-recap" id="commande-recap"></div>
+          <div class="commande-actions">
+            <button class="btn-secondary" id="btn-retour-panier">← Retour au panier</button>
+            <button class="btn-primary" id="btn-valider">Valider la commande ✓</button>
+          </div>
+        </div>
+        <div class="success-overlay" id="success-overlay" style="display:none">
+          <div class="success-card">
+            <div class="success-icon">✓</div>
+            <h3>Commande validée !</h3>
+            <p id="success-msg"></p>
+            <button class="btn-primary" id="btn-nouvelle-commande">Nouvelle commande</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HISTORIQUE VIEW -->
+      <div class="view" id="view-historique">
+        <div class="view-header">
+          <div>
+            <h2 class="view-title">Historique des Commandes</h2>
+            <p class="view-sub">Toutes vos commandes passées</p>
+          </div>
+        </div>
+        <div class="historique-list" id="historique-list">
+          <div class="empty-state">
+            <span class="empty-icon">≡</span>
+            <p>Aucune commande passée</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
